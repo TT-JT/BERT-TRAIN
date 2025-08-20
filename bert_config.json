@@ -1,0 +1,33 @@
+{
+    "model_path":"/Users/songjintao/Desktop/WXQB/models/evenyan/bert_tiny",
+    "tokenizer_path":"/Users/songjintao/Desktop/WXQB/models/evenyan/bert_tiny",
+    "device":"mps",
+    "dataset_config":
+    {
+        "dataset_path":"/Users/songjintao/Desktop/WXQB/datasets/20250805-0817-JDlabels-RISKlabels-EMO-RISKtype.csv",
+        "val_dataset_path":"val.csv",
+        "content_column_name":"content",
+        "label_column_name":"RISKlabels",
+        "use_label":["有风险","无风险"],
+        "no_use_label":["识别失败","无"],
+        "test_size":0.2,
+        "random_state":42
+    },
+    "train_config":
+    {
+        "batch_size":72,
+        "epochs":10,
+        "learning_rate":1e-5,
+        "save_per_epochs":2,
+        "train_type":"lora",
+        "lora_config":{
+            "lora_r":8,
+            "lora_alpha":16,
+            "lora_target_modules":["query","value"],
+            "lora_dropout":0.05,
+            "bias":"none",  
+            "task_type":"SEQ_CLS"
+        },
+        "output_model_dir":"train-models"
+    }
+}
